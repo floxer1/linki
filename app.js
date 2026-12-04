@@ -1,90 +1,82 @@
-/* ==========================================
-   MES JOBS EN LIGNE – LANDING PAGE LOGIC
-   Gère le modal "Copier / Ouvrir" pour les navigateurs in-app (TikTok...)
-   ========================================== */
-
 (function () {
-  'use strict';
+  "use strict";
 
-  var modal = document.getElementById('modal');
-  var modalClose = document.getElementById('modal-close');
-  var modalIcon = document.getElementById('modal-icon');
-  var modalTitle = document.getElementById('modal-title');
-  var btnCopy = document.getElementById('btn-copy');
-  var btnOpen = document.getElementById('btn-open');
-  var copiedToast = document.getElementById('copied-toast');
-  var copyHint = document.getElementById('copy-hint');
-  var tiktokTuto = document.getElementById('tiktok-tuto');
+  var modal = document.getElementById("modal");
+  var modalClose = document.getElementById("modal-close");
+  var modalIcon = document.getElementById("modal-icon");
+  var modalTitle = document.getElementById("modal-title");
+  var btnCopy = document.getElementById("btn-copy");
+  var btnOpen = document.getElementById("btn-open");
+  var copiedToast = document.getElementById("copied-toast");
+  var copyHint = document.getElementById("copy-hint");
+  var tiktokTuto = document.getElementById("tiktok-tuto");
+  var page = document.querySelector(".page");
+  var currentUrl = "";
+  var lastFocus = null;
 
-  var currentUrl = '';
-
-  // ---------- Validation des liens ----------
-  // Un lien est "prêt" s'il commence par http(s) et ne contient plus de marqueur REMPLACER_
-  function isConfiguredUrl(url) {
-    return /^https?:\/\//i.test(url) && !/REMPLACER_/i.test(url);
+  function isConfiguredUrl(u) {
+    return /^https?:\/\//i.test(u) && !/REMPLACER_/i.test(u);
   }
 
-  // ---------- Détection navigateur in-app ----------
+  function ua() {
+    return navigator.userAgent || navigator.vendor || "";
+  }
+
   function isInAppBrowser() {
-    var ua = navigator.userAgent || navigator.vendor || '';
-    // TikTok, Instagram, Facebook, Snapchat, Twitter, LINE...
-    return /tiktok|musical_ly|instagram|fbav|fban|snapchat|twitter|line\//i.test(ua) ||
-           // WebView générique Android/iOS
-           /wv\)|webview/i.test(ua);
+    return (
+      /tiktok|musical_ly|instagram|fbav|fban|snapchat|twitter|line\//i.test(ua()) ||
+      /wv\)|webview/i.test(ua())
+    );
   }
 
   function isTikTokBrowser() {
-    var ua = navigator.userAgent || navigator.vendor || '';
-    return /tiktok|musical_ly/i.test(ua);
+    return /tiktok|musical_ly/i.test(ua());
   }
 
-  // ---------- Modal ----------
   function openModal(url, name, iconEl) {
     currentUrl = url;
-    copiedToast.classList.remove('show');
-    copyHint.style.display = '';
-
-    // Reprend le logo du bouton cliqué
-    modalIcon.textContent = '';
+    lastFocus = document.activeElement;
+    copiedToast.classList.remove("show");
+    copyHint.style.display = "";
+    modalIcon.textContent = "";
     if (iconEl) modalIcon.appendChild(iconEl.cloneNode(true));
-    modalTitle.textContent = name ? 'Ouvrir\u00a0: ' + name : 'Ouvrir le lien';
-
-    // Tuto "3 points" uniquement dans TikTok
-    if (isTikTokBrowser()) {
-      tiktokTuto.classList.add('show');
-    } else {
-      tiktokTuto.classList.remove('show');
-    }
-
-    modal.classList.add('active');
-    modal.setAttribute('aria-hidden', 'false');
+    modalTitle.textContent = name ? "Ouvrir\u00a0: " + name : "Ouvrir le lien";
+    tiktokTuto.classList.toggle("show", isTikTokBrowser());
+    modal.classList.add("active");
+    modal.setAttribute("aria-hidden", "false");
+    if (page) page.setAttribute("inert", "");
+    modalClose.focus();
   }
 
   function closeModal() {
-    modal.classList.remove('active');
-    modal.setAttribute('aria-hidden', 'true');
-    currentUrl = '';
+    modal.classList.remove("active");
+    modal.setAttribute("aria-hidden", "true");
+    currentUrl = "";
+    if (page) page.removeAttribute("inert");
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    lastFocus = null;
   }
 
-  // ---------- Copier le lien ----------
   function copyLink() {
     if (!currentUrl) return;
 
     function done() {
-      copiedToast.classList.add('show');
-      copyHint.style.display = 'none';
+      copiedToast.classList.add("show");
+      copyHint.style.display = "none";
     }
 
     function fallback() {
-      var input = document.createElement('input');
-      input.value = currentUrl;
-      input.style.position = 'fixed';
-      input.style.opacity = '0';
-      document.body.appendChild(input);
-      input.select();
-      input.setSelectionRange(0, 99999);
-      try { document.execCommand('copy'); } catch (e) { /* ignore */ }
-      document.body.removeChild(input);
+      var i = document.createElement("input");
+      i.value = currentUrl;
+      i.style.position = "fixed";
+      i.style.opacity = "0";
+      document.body.appendChild(i);
+      i.select();
+      i.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(i);
       done();
     }
 
@@ -95,60 +87,71 @@
     }
   }
 
-  // ---------- Ouvrir dans le navigateur ----------
   function openInBrowser() {
     if (!currentUrl) return;
-
-    // Sur Android, intent:// force l'ouverture dans Chrome
-    var isAndroid = /android/i.test(navigator.userAgent);
-    if (isAndroid) {
-      var intentUrl =
-        'intent://' +
-        currentUrl.replace(/^https?:\/\//, '') +
-        '#Intent;scheme=https;end';
-      window.location.href = intentUrl;
+    if (/android/i.test(navigator.userAgent)) {
+      window.location.href =
+        "intent://" +
+        currentUrl.replace(/^https?:\/\//, "") +
+        "#Intent;scheme=https;end";
     } else {
-      window.open(currentUrl, '_blank', 'noopener,noreferrer');
+      window.open(currentUrl, "_blank", "noopener,noreferrer");
     }
   }
 
-  // ---------- Event listeners ----------
-  document.querySelectorAll('.link-card').forEach(function (card) {
-    var url = card.getAttribute('data-url') || '';
+  document.querySelectorAll(".region-toggle").forEach(function (toggle) {
+    toggle.addEventListener("click", function () {
+      var region = toggle.closest(".region");
+      var panel = region.querySelector(".region-panel");
+      var willOpen = !region.classList.contains("open");
 
-    // Lien pas encore configuré → carte inactive + avertissement en console
-    if (!isConfiguredUrl(url)) {
-      card.setAttribute('aria-disabled', 'true');
-      console.warn('[Mes Jobs en Ligne] Lien non configuré pour "' +
-        card.getAttribute('data-name') + '" : ' + url);
-    }
+      document.querySelectorAll(".region.open").forEach(function (r) {
+        r.classList.remove("open");
+        r.querySelector(".region-toggle").setAttribute("aria-expanded", "false");
+        r.querySelector(".region-panel").hidden = true;
+      });
 
-    card.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (!isConfiguredUrl(url)) return;
-
-      var name = card.getAttribute('data-name');
-      var iconEl = card.querySelector('.btn-ico');
-
-      if (isInAppBrowser()) {
-        openModal(url, name, iconEl);
-      } else {
-        window.open(url, '_blank', 'noopener,noreferrer');
+      if (willOpen) {
+        region.classList.add("open");
+        toggle.setAttribute("aria-expanded", "true");
+        panel.hidden = false;
       }
     });
   });
 
-  btnCopy.addEventListener('click', copyLink);
-  btnOpen.addEventListener('click', openInBrowser);
-  modalClose.addEventListener('click', closeModal);
+  document.querySelectorAll(".link-card").forEach(function (card) {
+    var url = card.getAttribute("data-url") || "";
 
-  // Fermer en cliquant à l'extérieur
-  modal.addEventListener('click', function (e) {
-    if (e.target === modal) closeModal();
+    if (!isConfiguredUrl(url)) {
+      card.setAttribute("aria-disabled", "true");
+      console.warn(
+        '[Mes Jobs en Ligne] Lien non configuré pour "' +
+          card.getAttribute("data-name") +
+          '" : ' +
+          url
+      );
+    }
+
+    card.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (!isConfiguredUrl(url)) return;
+      var name = card.getAttribute("data-name");
+      var iconEl = card.querySelector(".btn-ico");
+      if (isInAppBrowser()) {
+        openModal(url, name, iconEl);
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    });
   });
 
-  // Fermer avec Escape
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeModal();
+  btnCopy.addEventListener("click", copyLink);
+  btnOpen.addEventListener("click", openInBrowser);
+  modalClose.addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal.classList.contains("active")) closeModal();
   });
 })();

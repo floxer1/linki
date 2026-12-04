@@ -1,128 +1,193 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0908">
-  <meta name="description" content="Mes Jobs en Ligne — immigrer au Canada légalement, gagner avec des entreprises étrangères. Clique et découvre.">
-  <title>Mes Jobs en Ligne — Immigrer au Canada légalement</title>
-
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-variable.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0908">
+<meta name="description" content="Mes Jobs en Ligne — immigrer au Canada légalement, gagner avec des entreprises étrangères. Clique et découvre.">
+<title>Mes Jobs en Ligne — Immigrer au Canada légalement</title>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-variable.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="modal-overlay" id="modal" aria-hidden="true">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+<button class="modal-close" id="modal-close" aria-label="Fermer">&times;</button>
+<div class="modal-icon" id="modal-icon" aria-hidden="true"></div>
+<h2 class="modal-title" id="modal-title">Ouvrir le lien</h2>
+<p class="modal-desc">TikTok bloque les liens externes.<br>Choisis une option ci-dessous&nbsp;:</p>
+<button class="modal-btn copy-btn" id="btn-copy">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+<span>Copier le lien</span>
+</button>
+<p class="modal-hint" id="copy-hint">Puis colle-le dans ton navigateur (Chrome, Safari…)</p>
+<button class="modal-btn open-btn" id="btn-open">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+<span>Ouvrir dans le navigateur</span>
+</button>
+<div class="tiktok-tuto" id="tiktok-tuto">
+<div class="tuto-divider"><span>ou manuellement</span></div>
+<div class="tuto-steps">
+<div class="tuto-step">
+<div class="tuto-step-number">1</div>
+<div class="tuto-step-content">
+<span>Clique sur les <strong>3 points</strong> en haut à droite</span>
+<div class="tuto-dots-demo">
+<div class="tuto-three-dots"><span class="tuto-dot"></span><span class="tuto-dot"></span><span class="tuto-dot"></span></div>
+<div class="tuto-arrow-container"><span class="tuto-arrow bounce">👇</span></div>
+</div>
+</div>
+</div>
+<div class="tuto-step">
+<div class="tuto-step-number">2</div>
+<div class="tuto-step-content">
+<span>Puis sélectionne <strong>« Ouvrir dans le navigateur »</strong></span>
+<div class="tuto-browser-icon">🌐 Ouvrir dans le navigateur</div>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-copied" id="copied-toast">✅ Lien copié&nbsp;! Colle-le dans ton navigateur.</div>
+</div>
+</div>
+<div class="page">
+<div class="bg" aria-hidden="true">
+<img class="bg-photo" src="assets/traveler-bg.jpg" alt="" width="1080" height="1920" decoding="async" fetchpriority="high">
+</div>
+<div class="shade" aria-hidden="true"></div>
+<header class="top">
+<p class="kicker">Pour ceux qui en ont assez d’attendre</p>
+<h1 class="title">Mes Jobs<br>en Ligne</h1>
+<p class="lead">Destination, revenus, ou un coup de main — choisis ton prochain pas.</p>
+</header>
+<main class="actions" id="main">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="ico-chariow" viewBox="0 42 331 332">
+<path d="M331.11 146.09c0 91.44-74.12 165.56-165.56 165.56S0 237.53 0 146.09h41.22c0 68.67 55.66 124.34 124.33 124.34s124.34-55.67 124.34-124.34z"/>
+<circle cx="217.46" cy="343.01" r="30.8"/>
+<circle cx="113.64" cy="343.01" r="30.8"/>
+<path d="M206.73 42.47h82.86v82.86h-82.86z"/>
+<path d="m223.89 191.13-58.59 58.59L41.52 125.94l1.6-1.6 56.99-56.99 78.74 78.74z"/>
+</symbol>
+<symbol id="ico-whatsapp" viewBox="0 0 24 24">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+</symbol>
+<symbol id="ico-telegram" viewBox="0 0 24 24">
+<path d="M11.944 0A12 12 0 1 0 24 12.056A12.013 12.013 0 0 0 11.944 0Zm5.654 8.22l-1.636 7.706c-.12.548-.44.68-.892.424l-2.462-1.814-1.188 1.144a.618.618 0 0 1-.494.242l.176-2.508 4.56-4.12c.198-.176-.044-.274-.308-.098L9.306 13.04l-2.412-.752c-.524-.164-.534-.524.11-.776l9.424-3.632c.436-.158.818.106.676.78Z"/>
+</symbol>
+</svg>
 
-  <!-- Modal TikTok / in-app -->
-  <div class="modal-overlay" id="modal" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" id="modal-close" aria-label="Fermer">&times;</button>
-      <div class="modal-icon" id="modal-icon" aria-hidden="true"></div>
-      <h2 class="modal-title" id="modal-title">Ouvrir le lien</h2>
-      <p class="modal-desc">TikTok bloque les liens externes.<br>Choisis une option ci-dessous&nbsp;:</p>
+<p class="section-label" id="label-destinations">Où veux-tu partir&nbsp;?</p>
+<div class="regions" id="regions" role="group" aria-labelledby="label-destinations">
+<div class="region">
+<button type="button" class="btn btn-region region-toggle" aria-expanded="false" aria-controls="panel-amerique">
+<span class="flag-stack" aria-hidden="true"><img class="flag" src="https://flagcdn.com/w40/ca.png" width="20" height="15" alt=""><img class="flag" src="https://flagcdn.com/w40/us.png" width="20" height="15" alt=""></span>
+<span class="btn-label">Amérique du Nord</span>
+<span class="chevron" aria-hidden="true"></span>
+</button>
+<div class="region-panel" id="panel-amerique" role="region" aria-label="Pays d’Amérique du Nord" hidden>
+<a href="#" class="btn btn-country btn-country-featured link-card" data-url="https://novasdigital.site/immigrer-au-canada?utm_source=linkbio&utm_medium=social&utm_content=canada" data-name="Canada">
+<img class="flag" src="https://flagcdn.com/w40/ca.png" width="22" height="16" alt="">
+<span class="btn-label">Canada — voyage sans agence</span>
+</a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20aux%20%C3%89tats-Unis" data-name="États-Unis">
+<img class="flag" src="https://flagcdn.com/w40/us.png" width="22" height="16" alt="">
+<span class="btn-label">États-Unis</span>
+</a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20au%20Mexique" data-name="Mexique">
+<img class="flag" src="https://flagcdn.com/w40/mx.png" width="22" height="16" alt="">
+<span class="btn-label">Mexique</span>
+</a>
+</div>
+</div>
 
-      <button class="modal-btn copy-btn" id="btn-copy">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        <span>Copier le lien</span>
-      </button>
-      <p class="modal-hint" id="copy-hint">Puis colle-le dans ton navigateur (Chrome, Safari…)</p>
+<div class="region">
+<button type="button" class="btn btn-region region-toggle" aria-expanded="false" aria-controls="panel-europe">
+<img class="flag" src="https://flagcdn.com/w40/eu.png" width="22" height="16" alt="" aria-hidden="true">
+<span class="btn-label">Europe</span>
+<span class="chevron" aria-hidden="true"></span>
+</button>
+<div class="region-panel" id="panel-europe" role="region" aria-label="Pays d’Europe" hidden>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20France" data-name="France"><img class="flag" src="https://flagcdn.com/w40/fr.png" width="22" height="16" alt=""><span class="btn-label">France</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Belgique" data-name="Belgique"><img class="flag" src="https://flagcdn.com/w40/be.png" width="22" height="16" alt=""><span class="btn-label">Belgique</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Allemagne" data-name="Allemagne"><img class="flag" src="https://flagcdn.com/w40/de.png" width="22" height="16" alt=""><span class="btn-label">Allemagne</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Espagne" data-name="Espagne"><img class="flag" src="https://flagcdn.com/w40/es.png" width="22" height="16" alt=""><span class="btn-label">Espagne</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Italie" data-name="Italie"><img class="flag" src="https://flagcdn.com/w40/it.png" width="22" height="16" alt=""><span class="btn-label">Italie</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Suisse" data-name="Suisse"><img class="flag" src="https://flagcdn.com/w40/ch.png" width="22" height="16" alt=""><span class="btn-label">Suisse</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20au%20Luxembourg" data-name="Luxembourg"><img class="flag" src="https://flagcdn.com/w40/lu.png" width="22" height="16" alt=""><span class="btn-label">Luxembourg</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20au%20Royaume-Uni" data-name="Royaume-Uni"><img class="flag" src="https://flagcdn.com/w40/gb.png" width="22" height="16" alt=""><span class="btn-label">Royaume-Uni</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Irlande" data-name="Irlande"><img class="flag" src="https://flagcdn.com/w40/ie.png" width="22" height="16" alt=""><span class="btn-label">Irlande</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20aux%20Pays-Bas" data-name="Pays-Bas"><img class="flag" src="https://flagcdn.com/w40/nl.png" width="22" height="16" alt=""><span class="btn-label">Pays-Bas</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20au%20Portugal" data-name="Portugal"><img class="flag" src="https://flagcdn.com/w40/pt.png" width="22" height="16" alt=""><span class="btn-label">Portugal</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Autriche" data-name="Autriche"><img class="flag" src="https://flagcdn.com/w40/at.png" width="22" height="16" alt=""><span class="btn-label">Autriche</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Su%C3%A8de" data-name="Suède"><img class="flag" src="https://flagcdn.com/w40/se.png" width="22" height="16" alt=""><span class="btn-label">Suède</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Norv%C3%A8ge" data-name="Norvège"><img class="flag" src="https://flagcdn.com/w40/no.png" width="22" height="16" alt=""><span class="btn-label">Norvège</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20au%20Danemark" data-name="Danemark"><img class="flag" src="https://flagcdn.com/w40/dk.png" width="22" height="16" alt=""><span class="btn-label">Danemark</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Finlande" data-name="Finlande"><img class="flag" src="https://flagcdn.com/w40/fi.png" width="22" height="16" alt=""><span class="btn-label">Finlande</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Pologne" data-name="Pologne"><img class="flag" src="https://flagcdn.com/w40/pl.png" width="22" height="16" alt=""><span class="btn-label">Pologne</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20R%C3%A9publique%20tch%C3%A8que" data-name="République tchèque"><img class="flag" src="https://flagcdn.com/w40/cz.png" width="22" height="16" alt=""><span class="btn-label">République tchèque</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Gr%C3%A8ce" data-name="Grèce"><img class="flag" src="https://flagcdn.com/w40/gr.png" width="22" height="16" alt=""><span class="btn-label">Grèce</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Roumanie" data-name="Roumanie"><img class="flag" src="https://flagcdn.com/w40/ro.png" width="22" height="16" alt=""><span class="btn-label">Roumanie</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Hongrie" data-name="Hongrie"><img class="flag" src="https://flagcdn.com/w40/hu.png" width="22" height="16" alt=""><span class="btn-label">Hongrie</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Croatie" data-name="Croatie"><img class="flag" src="https://flagcdn.com/w40/hr.png" width="22" height="16" alt=""><span class="btn-label">Croatie</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20%C3%A0%20Malte" data-name="Malte"><img class="flag" src="https://flagcdn.com/w40/mt.png" width="22" height="16" alt=""><span class="btn-label">Malte</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20%C3%A0%20Chypre" data-name="Chypre"><img class="flag" src="https://flagcdn.com/w40/cy.png" width="22" height="16" alt=""><span class="btn-label">Chypre</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Islande" data-name="Islande"><img class="flag" src="https://flagcdn.com/w40/is.png" width="22" height="16" alt=""><span class="btn-label">Islande</span></a>
+</div>
+</div>
 
-      <button class="modal-btn open-btn" id="btn-open">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        <span>Ouvrir dans le navigateur</span>
-      </button>
+<div class="region">
+<button type="button" class="btn btn-region region-toggle" aria-expanded="false" aria-controls="panel-asie">
+<span class="flag-stack" aria-hidden="true"><img class="flag" src="https://flagcdn.com/w40/ae.png" width="20" height="15" alt=""><img class="flag" src="https://flagcdn.com/w40/jp.png" width="20" height="15" alt=""></span>
+<span class="btn-label">Asie &amp; Golfe</span>
+<span class="chevron" aria-hidden="true"></span>
+</button>
+<div class="region-panel" id="panel-asie" role="region" aria-label="Pays d’Asie et du Golfe" hidden>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20aux%20%C3%89mirats%20(Duba%C3%AF)" data-name="Émirats"><img class="flag" src="https://flagcdn.com/w40/ae.png" width="22" height="16" alt=""><span class="btn-label">Émirats (Dubaï)</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Arabie%20saoudite" data-name="Arabie saoudite"><img class="flag" src="https://flagcdn.com/w40/sa.png" width="22" height="16" alt=""><span class="btn-label">Arabie saoudite</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20au%20Qatar" data-name="Qatar"><img class="flag" src="https://flagcdn.com/w40/qa.png" width="22" height="16" alt=""><span class="btn-label">Qatar</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Turquie" data-name="Turquie"><img class="flag" src="https://flagcdn.com/w40/tr.png" width="22" height="16" alt=""><span class="btn-label">Turquie</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Chine" data-name="Chine"><img class="flag" src="https://flagcdn.com/w40/cn.png" width="22" height="16" alt=""><span class="btn-label">Chine</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20au%20Japon" data-name="Japon"><img class="flag" src="https://flagcdn.com/w40/jp.png" width="22" height="16" alt=""><span class="btn-label">Japon</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Cor%C3%A9e%20du%20Sud" data-name="Corée du Sud"><img class="flag" src="https://flagcdn.com/w40/kr.png" width="22" height="16" alt=""><span class="btn-label">Corée du Sud</span></a>
+</div>
+</div>
 
-      <div class="tiktok-tuto" id="tiktok-tuto">
-        <div class="tuto-divider"><span>ou manuellement</span></div>
-        <div class="tuto-steps">
-          <div class="tuto-step">
-            <div class="tuto-step-number">1</div>
-            <div class="tuto-step-content">
-              <span>Clique sur les <strong>3 points</strong> en haut à droite</span>
-              <div class="tuto-dots-demo">
-                <div class="tuto-three-dots">
-                  <span class="tuto-dot"></span><span class="tuto-dot"></span><span class="tuto-dot"></span>
-                </div>
-                <div class="tuto-arrow-container"><span class="tuto-arrow bounce">👇</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="tuto-step">
-            <div class="tuto-step-number">2</div>
-            <div class="tuto-step-content">
-              <span>Puis sélectionne <strong>« Ouvrir dans le navigateur »</strong></span>
-              <div class="tuto-browser-icon">🌐 Ouvrir dans le navigateur</div>
-            </div>
-          </div>
-        </div>
-      </div>
+<div class="region">
+<button type="button" class="btn btn-region region-toggle" aria-expanded="false" aria-controls="panel-oceanie">
+<img class="flag" src="https://flagcdn.com/w40/au.png" width="22" height="16" alt="" aria-hidden="true">
+<span class="btn-label">Océanie</span>
+<span class="chevron" aria-hidden="true"></span>
+</button>
+<div class="region-panel" id="panel-oceanie" role="region" aria-label="Pays d’Océanie" hidden>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Australie" data-name="Australie"><img class="flag" src="https://flagcdn.com/w40/au.png" width="22" height="16" alt=""><span class="btn-label">Australie</span></a>
+<a href="#" class="btn btn-country link-card" data-url="https://wa.me/16018973404?text=Bonjour%2C%20je%20veux%20voyager%20en%20Nouvelle-Z%C3%A9lande" data-name="Nouvelle-Zélande"><img class="flag" src="https://flagcdn.com/w40/nz.png" width="22" height="16" alt=""><span class="btn-label">Nouvelle-Zélande</span></a>
+</div>
+</div>
+</div>
 
-      <div class="modal-copied" id="copied-toast">✅ Lien copié&nbsp;! Colle-le dans ton navigateur.</div>
-    </div>
-  </div>
+<p class="section-label" id="label-revenus">Gagne depuis l’Afrique</p>
+<a href="#" class="btn btn-chariow link-card" data-url="https://novasdigital.site/monetisation?utm_source=linkbio&utm_medium=social&utm_content=monetisation" data-name="Monétisation" aria-describedby="label-revenus">
+<span class="brand-ico brand-chariow" aria-hidden="true"><svg class="btn-ico" focusable="false"><use href="#ico-chariow"/></svg></span>
+<span class="btn-label">Et si ton TikTok te payait grâce à la monétisation&nbsp;?</span>
+</a>
+<a href="#" class="btn btn-chariow link-card" data-url="https://novasdigital.site/travailler-entreprises-etrangeres?utm_source=linkbio&utm_medium=social&utm_content=jobs" data-name="Entreprises étrangères">
+<span class="brand-ico brand-chariow" aria-hidden="true"><svg class="btn-ico" focusable="false"><use href="#ico-chariow"/></svg></span>
+<span class="btn-label">Veux-tu apprendre à gagner des dollars depuis l’Afrique&nbsp;?</span>
+</a>
 
-  <div class="page">
-    <!-- Fond photo : voyageur — aspiration, identification -->
-    <div class="bg" aria-hidden="true">
-      <img class="bg-photo" src="assets/traveler-bg.jpg" alt="" width="1080" height="1920" decoding="async" fetchpriority="high">
-    </div>
-    <div class="shade" aria-hidden="true"></div>
-
-    <header class="top">
-      <p class="kicker">Africains francophones · voies officielles</p>
-      <h1 class="title">Mes Jobs<br>en Ligne</h1>
-      <p class="lead">Arrête de deviner. Clique, découvre la bonne piste — Canada ou revenus internationaux.</p>
-    </header>
-
-    <main class="actions">
-      <!--
-        MODIFIE TES LIENS ICI
-        data-url  = le vrai lien (https://)
-        data-name = nom dans le modal
-      -->
-
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <symbol id="ico-chariow" viewBox="0 42 331 332">
-          <path d="M331.11 146.09c0 91.44-74.12 165.56-165.56 165.56S0 237.53 0 146.09h41.22c0 68.67 55.66 124.34 124.33 124.34s124.34-55.67 124.34-124.34z"/>
-          <circle cx="217.46" cy="343.01" r="30.8"/>
-          <circle cx="113.64" cy="343.01" r="30.8"/>
-          <path d="M206.73 42.47h82.86v82.86h-82.86z"/>
-          <path d="m223.89 191.13-58.59 58.59L41.52 125.94l1.6-1.6 56.99-56.99 78.74 78.74z"/>
-        </symbol>
-        <symbol id="ico-telegram" viewBox="0 0 24 24">
-          <path d="M11.944 0A12 12 0 1 0 24 12.056A12.013 12.013 0 0 0 11.944 0Zm5.654 8.22l-1.636 7.706c-.12.548-.44.68-.892.424l-2.462-1.814-1.188 1.144a.618.618 0 0 1-.494.242l.176-2.508 4.56-4.12c.198-.176-.044-.274-.308-.098L9.306 13.04l-2.412-.752c-.524-.164-.534-.524.11-.776l9.424-3.632c.436-.158.818.106.676.78Z"/>
-        </symbol>
-      </svg>
-
-      <!-- 01 · CANADA — CTA principal (offre payante à fort désir) -->
-      <div class="cta-shake">
-        <a href="#" class="btn btn-primary link-card"
-           data-url="https://novasdigital.site/immigrer-au-canada?utm_source=linkbio&utm_medium=social&utm_content=canada"
-           data-name="Le guide Canada">
-          <svg class="btn-ico" aria-hidden="true" focusable="false"><use href="#ico-chariow"/></svg>
-          <span class="btn-label">Immigrer au Canada légalement</span>
-        </a>
-      </div>
-
-      <!-- 02 · JOBS INTERNATIONAUX — 2ᵉ offre payante -->
-      <a href="#" class="btn btn-secondary link-card"
-         data-url="https://novasdigital.site/travailler-entreprises-etrangeres?utm_source=linkbio&utm_medium=social&utm_content=jobs"
-         data-name="Le guide revenus">
-        <svg class="btn-ico" aria-hidden="true" focusable="false"><use href="#ico-chariow"/></svg>
-        <span class="btn-label">Gagner avec des entreprises étrangères</span>
-      </a>
-
-      <!-- 03 · TELEGRAM — communauté (pas de gratuit concurrent) -->
-      <a href="#" class="btn btn-tertiary link-card"
-         data-url="https://t.me/+V1sK05H9JjZkZjc0"
-         data-name="La chaîne Telegram">
-        <svg class="btn-ico" aria-hidden="true" focusable="false"><use href="#ico-telegram"/></svg>
-        <span class="btn-label">Rejoindre la chaîne Telegram</span>
-      </a>
-
-      <footer class="footer">&copy; 2026 Mes Jobs en Ligne</footer>
-    </main>
-  </div>
-
-  <script src="app.js"></script>
+<p class="section-label" id="label-contact">Besoin d’un suivi&nbsp;?</p>
+<a href="#" class="btn btn-whatsapp link-card" data-url="https://wa.me/16018973404" data-name="WhatsApp" aria-describedby="label-contact">
+<span class="brand-ico brand-whatsapp" aria-hidden="true"><svg class="btn-ico" focusable="false"><use href="#ico-whatsapp"/></svg></span>
+<span class="btn-label">Contacte-nous sur WhatsApp</span>
+</a>
+<a href="#" class="btn btn-telegram link-card" data-url="https://t.me/+V1sK05H9JjZkZjc0" data-name="Telegram">
+<span class="brand-ico brand-telegram" aria-hidden="true"><svg class="btn-ico" focusable="false"><use href="#ico-telegram"/></svg></span>
+<span class="btn-label">Infos en avant-première sur Telegram</span>
+</a>
+<footer class="footer">&copy; 2026 Mes Jobs en Ligne</footer>
+</main>
+</div>
+<script src="app.js"></script>
 </body>
 </html>
