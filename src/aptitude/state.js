@@ -13,6 +13,7 @@ export function emptyForm() {
     docs: [],
     french_level: "",
     languages: "",
+    lang_scores: {},
     has_job: "",
     job_now: "",
     bio: "",

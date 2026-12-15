@@ -6,6 +6,12 @@ export function flagUrl(iso) {
   return "https://flagcdn.com/w40/" + iso + ".png";
 }
 
+export function flagEmoji(iso) {
+  var code = String(iso || "").toUpperCase();
+  if (!/^[A-Z]{2}$/.test(code)) return "";
+  return String.fromCodePoint(127397 + code.charCodeAt(0), 127397 + code.charCodeAt(1));
+}
+
 export function fold(s) {
   return String(s || "")
     .toLowerCase()
@@ -93,6 +99,25 @@ export function byIso(countries, iso) {
   for (var i = 0; i < countries.length; i++) {
     if (countries[i].iso === iso) return countries[i];
   }
+  return null;
+}
+
+export function matchCountry(countries, q) {
+  var query = fold(q).trim();
+  if (!query) return null;
+  var exact = null;
+  var starts = [];
+  countries.forEach(function (c) {
+    var name = fold(c.name);
+    var aliases = fold(c.aliases || "");
+    if (name === query || aliases.split(/[,\s]+/).indexOf(query) !== -1) {
+      exact = exact || c;
+      return;
+    }
+    if (name.indexOf(query) === 0) starts.push(c);
+  });
+  if (exact) return exact;
+  if (starts.length === 1) return starts[0];
   return null;
 }
 

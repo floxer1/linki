@@ -7,3 +7,6 @@ dist/
 # Éditeurs / caches
 .cursor/browser-logs/
 *.log
+
+.vercel
+.env*

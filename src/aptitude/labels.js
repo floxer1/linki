@@ -29,6 +29,28 @@ export const MISSIONS = [
   ["translate", "Traduction"], ["other", "Autre"]
 ];
 
+export const LANGS = [
+  ["en", "Anglais"],
+  ["es", "Espagnol"],
+  ["pt", "Portugais"],
+  ["ar", "Arabe"],
+  ["de", "Allemand"],
+  ["it", "Italien"],
+  ["zh", "Chinois"],
+  ["nl", "Néerlandais"],
+  ["wo", "Wolof"],
+  ["ln", "Lingala"],
+  ["bm", "Bambara"],
+  ["other", "Autre"]
+];
+
+export function formatLangs(scores) {
+  scores = scores || {};
+  return LANGS.filter(function (it) { return scores[it[0]]; })
+    .map(function (it) { return it[1] + " " + scores[it[0]] + "/10"; })
+    .join(" · ");
+}
+
 export const KIT = [
   ["batterie", "Batterie externe"],
   ["generateur", "Générateur"],

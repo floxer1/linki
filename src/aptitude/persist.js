@@ -105,6 +105,7 @@ export async function loadDraft() {
   } catch (e) {}
   return {
     step: Math.max(1, Math.min(12, Number(meta.step) || 1)),
+    cursor: Math.max(0, Number(meta.cursor) || 0),
     form: mergeForm(meta.form),
     dialIso: meta.dialIso || "cm",
     thanks: !!meta.thanks,
@@ -133,6 +134,7 @@ export function saveDraftMeta(state) {
   var meta = {
     v: VERSION,
     step: state.step,
+    cursor: state.cursor || 0,
     form: state.form,
     dialIso: state.dial && state.dial.iso,
     thanks: !!state.thanks,

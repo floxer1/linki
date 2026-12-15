@@ -124,7 +124,6 @@ export function dossierSections(form, files, dialCountry) {
       pair("Wi-Fi", form.wifi)
     ]),
     block("Tests techniques", [
-      pair("Score ESL", form.french_score ? form.french_score + " / 40" : ""),
       pair("Capture ESL", files.french ? files.french.name : "Manquante"),
       pair("Capture frappe", files.typing ? files.typing.name : "Manquante"),
       pair("Capture Speedtest", files.speedtest ? files.speedtest.name : "Manquante")

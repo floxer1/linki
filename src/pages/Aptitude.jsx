@@ -7,10 +7,9 @@ import { isInAppBrowser, isTikTokBrowser, loadDraft, saveDraft } from "../aptitu
 import { validateStep } from "../aptitude/validate.js";
 import { downloadDossierPdf } from "../aptitude/pdf.js";
 import { ConfettiSky } from "../aptitude/confetti.jsx";
-import {
-  Step1, Step2, Step3, Step4, Step5, Step6,
-  Step7, Step8, Step9, Step10, Step11, Step12
-} from "../aptitude/steps.jsx";
+import { Step1 } from "../aptitude/steps.jsx";
+import { AptitudeChat } from "../aptitude/chat.jsx";
+import { inferCursor, prevCursor, progressOf } from "../aptitude/script.js";
 import "../styles/aptitude.css";
 
 var TOTAL = 12;
@@ -19,8 +18,6 @@ var WA_SEND =
   WA_NUMBER +
   "?text=" +
   encodeURIComponent("Bonjour, je vous envoie mon dossier PDF d’aptitude.");
-var TG_SEND = "https://t.me/+V1sK05H9JjZkZjc0";
-
 function WebviewHint() {
   var [copied, setCopied] = useState(false);
   if (!isInAppBrowser()) return null;
@@ -57,6 +54,7 @@ function WebviewHint() {
 
 export default function Aptitude() {
   var [step, setStep] = useState(1);
+  var [cursor, setCursor] = useState(0);
   var [form, setForm] = useState(emptyForm);
   var [files, setFiles] = useState(emptyFiles);
   var [dial, setDial] = useState(function () { return byIso(COUNTRIES, "cm"); });
@@ -70,15 +68,15 @@ export default function Aptitude() {
   var [pdfDone, setPdfDone] = useState(false);
   var [hydrated, setHydrated] = useState(false);
   var [resumed, setResumed] = useState(false);
-  var [filesLost, setFilesLost] = useState(false);
   var snap = useRef(null);
 
   useLayoutEffect(function () {
     document.title = "Attestation d’aptitude — Mes Jobs en Ligne";
     document.body.classList.add("is-aptitude");
     document.body.classList.toggle("is-land", step === 1 && !thanks);
+    document.body.classList.toggle("is-chat", step > 1 && !thanks);
     return function () {
-      document.body.classList.remove("is-land", "is-aptitude");
+      document.body.classList.remove("is-land", "is-chat", "is-aptitude");
     };
   }, [step, thanks]);
 
@@ -90,6 +88,7 @@ export default function Aptitude() {
         setForm(draft.form);
         setFiles(draft.files);
         setStep(draft.step);
+        setCursor(draft.cursor > 0 ? draft.cursor : (draft.form && draft.form.firstname ? inferCursor(draft.form, draft.files) : 0));
         setThanks(draft.thanks);
         setPdfDone(draft.pdfDone);
         var d = byIso(COUNTRIES, draft.dialIso) || byIso(COUNTRIES, "cm");
@@ -98,8 +97,6 @@ export default function Aptitude() {
         var r = byIso(COUNTRIES, draft.form.countryIso);
         setNat(n);
         setRes(r);
-        var restoredFiles = !!(draft.files.passeport || draft.files.cni || draft.files.permis || draft.files.speedtest || draft.files.typing || draft.files.french || (draft.files.proofs && draft.files.proofs.length) || (draft.files.langcerts && draft.files.langcerts.length));
-        if (draft.hadFiles && !restoredFiles) setFilesLost(true);
         if (draft.step > 1 || draft.thanks) setResumed(true);
       }
       setHydrated(true);
@@ -108,13 +105,13 @@ export default function Aptitude() {
   }, []);
 
   useEffect(function () {
-    if (!hydrated) return;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!hydrated || step > 1) return;
+    window.scrollTo({ top: 0, behavior: "auto" });
     var panel = document.querySelector(".panel.is-active");
-    if (panel) panel.scrollTo({ top: 0, behavior: "smooth" });
+    if (panel) panel.scrollTo({ top: 0, behavior: "auto" });
   }, [step]);
 
-  snap.current = { step: step, form: form, files: files, dial: dial, thanks: thanks, pdfDone: pdfDone };
+  snap.current = { step: step, cursor: cursor, form: form, files: files, dial: dial, thanks: thanks, pdfDone: pdfDone };
 
   useEffect(function () {
     if (!hydrated) return;
@@ -130,7 +127,7 @@ export default function Aptitude() {
       window.removeEventListener("pagehide", flush);
       document.removeEventListener("visibilitychange", onHide);
     };
-  }, [hydrated, step, form, files, dial, thanks, pdfDone]);
+  }, [hydrated, step, cursor, form, files, dial, thanks, pdfDone]);
 
   function putFile(key, value) {
     setFiles(function (prev) {
@@ -144,6 +141,16 @@ export default function Aptitude() {
   function go(n) {
     setError("");
     setStep(Math.max(1, Math.min(TOTAL, n)));
+    if (n <= 1) setCursor(0);
+  }
+
+  function backChat() {
+    setError("");
+    if (cursor <= 0) {
+      go(1);
+      return;
+    }
+    setCursor(prevCursor(cursor, form));
   }
 
   function next() {
@@ -166,6 +173,7 @@ export default function Aptitude() {
       }
       return;
     }
+    setCursor(0);
     go(step + 1);
   }
 
@@ -212,72 +220,41 @@ export default function Aptitude() {
         {step === 1 ? (
           <Link className="back" to="/">← Retour</Link>
         ) : (
-          <button type="button" className="back" onClick={function () { go(step - 1); }}>← Retour</button>
+          <button type="button" className="back" onClick={backChat}>← Retour</button>
         )}
         <p className="brand">Mes Jobs en Ligne</p>
-        <div className="progress" role="progressbar" aria-valuemin={1} aria-valuemax={TOTAL} aria-valuenow={step} aria-label="Progression">
-          <span className="progress-fill" style={{ width: (step / TOTAL) * 100 + "%" }} />
+        <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={step === 1 ? 8 : progressOf(cursor)} aria-label="Progression">
+          <span className="progress-fill" style={{ width: (step === 1 ? 8 : progressOf(cursor)) + "%" }} />
         </div>
-        <p className="step-count">{step} / {TOTAL}</p>
+        <p className="step-count">{step === 1 ? "Accueil" : "Test"}</p>
       </header>
       <WebviewHint />
-      {resumed && !thanks ? (
-        <p className={"draft-note" + (filesLost ? " is-warn" : "")} role="status">
-          {filesLost
-            ? "On a repris tes réponses. Re-importe tes captures, elles n’ont pas survécu."
-            : "On a repris ton dossier. Tes réponses et tes captures sont encore là."}
-        </p>
-      ) : null}
       <main className="shell">
-        <form id="aptitude-form" noValidate onSubmit={submit}>
-          {step === 1 ? <Step1 form={form} onForm={setForm} onStart={next} error={error} /> : null}
-          {step === 2 ? (
-            <Step2
-              form={form}
-              onForm={setForm}
-              dial={dial}
-              setDial={setDial}
-              setNat={setNat}
-              setRes={setRes}
-              files={files}
-              onFiles={putFile}
-              onError={setError}
-            />
-          ) : null}
-          {step === 3 ? <Step3 form={form} onForm={setForm} files={files} onFiles={putFile} onError={setError} /> : null}
-          {step === 4 ? (
-            <Step4
-              form={form}
-              onForm={setForm}
-              files={files}
-              onFiles={putFile}
-              onError={setError}
-              onSkip={function () { setTimeout(function () { go(5); }, 0); }}
-            />
-          ) : null}
-          {step === 5 ? <Step5 form={form} onForm={setForm} /> : null}
-          {step === 6 ? <Step6 form={form} onForm={setForm} /> : null}
-          {step === 7 ? <Step7 form={form} onForm={setForm} /> : null}
-          {step === 8 ? <Step8 form={form} onForm={setForm} /> : null}
-          {step === 9 ? <Step9 form={form} onForm={setForm} /> : null}
-          {step === 10 ? <Step10 form={form} onForm={setForm} /> : null}
-          {step === 11 ? <Step11 form={form} onForm={setForm} files={files} onFiles={putFile} onError={setError} /> : null}
-          {step === 12 ? <Step12 form={form} onForm={setForm} files={files} dial={dial} /> : null}
-
-          {step === 1 ? null : (
-            <div className="dock">
-              {error ? <p className="form-error" role="alert">{error}</p> : <p className="form-error" hidden />}
-              <div className="nav">
-                <button type="button" className="btn btn-ghost" onClick={function () { go(step - 1); }}>Retour</button>
-                {step < TOTAL ? (
-                  <button type="button" className="btn btn-primary" onClick={next}>Continuer</button>
-                ) : (
-                  <button type="submit" className="btn btn-primary">Valider ma candidature</button>
-                )}
-              </div>
-            </div>
-          )}
-        </form>
+        {step === 1 ? (
+          <form id="aptitude-form" noValidate onSubmit={submit}>
+            <Step1 form={form} onForm={setForm} onStart={next} error={error} />
+          </form>
+        ) : (
+          <AptitudeChat
+            form={form}
+            onForm={setForm}
+            files={files}
+            onFiles={putFile}
+            dial={dial}
+            setDial={setDial}
+            nat={nat}
+            res={res}
+            setNat={setNat}
+            setRes={setRes}
+            cursor={cursor}
+            onCursor={setCursor}
+            onError={setError}
+            error={error}
+            resumed={resumed}
+            onAgeGate={function () { setAgeGate(true); }}
+            onFinish={function () { setThanks(true); }}
+          />
+        )}
       </main>
 
       {ageGate ? (
@@ -295,30 +272,20 @@ export default function Aptitude() {
           <ConfettiSky active />
           <div className="thanks-card">
             <span className="gate-bar" aria-hidden="true" />
-            <h2>Ton dossier est prêt.</h2>
-            <p className="gate-copy">Télécharge le PDF, puis <strong>envoie-le-nous</strong> pour continuer. On a besoin de tes réponses et de tes captures.</p>
-            <p className="gate-copy">Sans ce fichier, ta candidature s’arrête ici.</p>
+            <h2>Félicitations.</h2>
+            <p className="gate-copy">Tu as répondu à toutes les questions.</p>
+            <p className="gate-copy">Télécharge le PDF, puis envoie-le-nous pour continuer. On a besoin de tes réponses pour valider ta candidature.</p>
             <div className={pdfDone ? "thanks-cta" : "thanks-cta land-start-pulse"}>
               <button type="button" className="land-start" disabled={pdfBusy} onClick={savePdf}>
                 <span>{pdfBusy ? "Préparation du PDF…" : pdfDone ? "Télécharger à nouveau" : "Télécharger mon dossier PDF"}</span>
               </button>
             </div>
             {pdfError ? <p className="thanks-err" role="alert">{pdfError}</p> : null}
-            {pdfDone ? (
-              <div className="thanks-send-row">
-                <p className="gate-copy thanks-send">PDF téléchargé. Envoie-le maintenant — joins le fichier dans la conversation.</p>
-                <div className="land-start-pulse">
-                  <a className="land-start" href={WA_SEND} target="_blank" rel="noopener noreferrer">
-                    <span>Envoyer sur WhatsApp</span>
-                  </a>
-                </div>
-                <a className="land-start" href={TG_SEND} target="_blank" rel="noopener noreferrer">
-                  <span>Envoyer sur Telegram</span>
-                </a>
-              </div>
-            ) : (
-              <p className="gate-copy thanks-send">Ensuite : WhatsApp ou Telegram, avec le PDF joint.</p>
-            )}
+            <div className={"thanks-send-row" + (pdfDone ? " land-start-pulse" : "")}>
+              <a className="land-start" href={WA_SEND} target="_blank" rel="noopener noreferrer">
+                <span>Envoyer sur WhatsApp</span>
+              </a>
+            </div>
           </div>
         </div>
       ) : null}

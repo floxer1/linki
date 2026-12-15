@@ -48,7 +48,7 @@ export function Step2({ form, onForm, dial, setDial, setNat, setRes, files, onFi
             </label>
           </div>
         </div>
-        <Field label="Telegram" hint="(facultatif)">
+        <Field label="Telegram" hint="Facultatif">
           <input type="text" autoComplete="username" placeholder="@tonpseudo" value={form.telegram} onChange={set(form, onForm, "telegram")} />
         </Field>
         <Field label="Nationalité" required>
@@ -69,7 +69,7 @@ export function Step2({ form, onForm, dial, setDial, setNat, setRes, files, onFi
             onType={function (v) { onForm({ ...form, country: v, countryIso: "" }); setRes(null); }}
           />
         </Field>
-        <p className="field-note">Pièces — facultatif maintenant. Elles iront dans le PDF à envoyer à la fin.</p>
+        <p className="field-note">Pièces d’identité <em className="opt">Facultatif</em> — tu peux les joindre plus tard dans le PDF.</p>
         <div className="doc-list">
           {[
             ["passeport", "Passeport", "Identité voyage"],
@@ -101,8 +101,9 @@ export function Step2({ form, onForm, dial, setDial, setNat, setRes, files, onFi
                 {on ? (
                   <div className="upload-slot">
                     <Dropzone
+                      optional
                       title={"Déposer le " + doc[1].toLowerCase() + " PDF ou image"}
-                      meta="facultatif · max 8 Mo"
+                      meta="Pas obligatoire · max 8 Mo"
                       accept="image/*,.pdf"
                       maxMb={8}
                       files={files[key]}
@@ -142,14 +143,15 @@ export function Step3({ form, onForm, files, onFiles, onError }) {
             })}
           </div>
         </fieldset>
-        <Field label="Autres langues" hint="(facultatif)">
+        <Field label="Autres langues" hint="Facultatif">
           <textarea rows="3" placeholder={"Anglais : B2\nEspagnol : A2\nAllemand : B1"} value={form.languages} onChange={set(form, onForm, "languages")} />
         </Field>
         <p className="field-note">Niveaux CECRL : A1 · A2 · B1 · B2 · C1 · C2</p>
-        <p className="field-note">Tu as un TCF, DELF, IELTS, TOEFL, Goethe-Zertifikat, TestDaF… ? Dépose la capture ou le PDF.</p>
+        <p className="field-note">Attestation TCF, DELF, IELTS, TOEFL, Goethe, TestDaF… <em className="opt">Facultatif</em> Si tu n’en as pas, passe. Ce n’est pas obligatoire.</p>
         <Dropzone
+          optional
           title="Déposer une attestation"
-          meta="Clique ou glisse · plusieurs fichiers · max 10 Mo chacun"
+          meta="Pas obligatoire · plusieurs fichiers · max 10 Mo chacun"
           accept="image/*,.pdf"
           maxMb={10}
           multiple
@@ -248,10 +250,11 @@ export function Step4({ form, onForm, files, onFiles, onError, onSkip }) {
             <Field label="Si tu as déjà quitté un client ou une agence, pourquoi ?" required>
               <textarea id="va_left" rows="3" required placeholder="Honnête, sans jugement. Si tu es encore en mission : Je n’ai pas quitté." value={form.va_left} onChange={set(form, onForm, "va_left")} />
             </Field>
-            <p className="field-note">Si tu as des captures de tes résultats, dépose-les. Nets, non modifiés. Plusieurs fichiers si tu as plusieurs preuves.</p>
+            <p className="field-note">Captures de tes résultats <em className="opt">Facultatif</em> — nets, non modifiés. Si tu n’en as pas, passe.</p>
             <Dropzone
+              optional
               title="Déposer les captures"
-              meta="Clique ou glisse · facultatif · max 10 Mo chacun"
+              meta="Pas obligatoire · plusieurs fichiers · max 10 Mo chacun"
               accept="image/*,.pdf"
               maxMb={10}
               multiple
@@ -488,7 +491,7 @@ export function Step10({ form, onForm }) {
         <Field label="Opérateur Wi-Fi" required>
           <input id="wifi" type="text" required placeholder="Ex. Orange, MTN, Camtel, Moov…" value={form.wifi} onChange={set(form, onForm, "wifi")} />
         </Field>
-        <Chips legend="Équipement de secours (facultatif)" note="L’ordinateur est déjà demandé plus haut. Ici, seulement le secours." name="kit" values={form.kit} onToggle={function (v) { onForm({ ...form, kit: form.kit.includes(v) ? form.kit.filter(function (x) { return x !== v; }) : form.kit.concat(v) }); }} items={KIT} />
+        <Chips legend={<>Équipement de secours <em className="opt">Facultatif</em></>} note="L’ordinateur est déjà demandé plus haut. Ici, seulement le secours. Tu peux tout laisser vide." name="kit" values={form.kit} onToggle={function (v) { onForm({ ...form, kit: form.kit.includes(v) ? form.kit.filter(function (x) { return x !== v; }) : form.kit.concat(v) }); }} items={KIT} />
         <ChoiceSet
           legend="À quelle fréquence as-tu des coupures d’internet et/ou d’électricité ?"
           name="outage_freq"
@@ -519,14 +522,11 @@ export function Step11({ form, onForm, files, onFiles, onError }) {
     <section className="panel is-active" aria-labelledby="q10f-title">
       <p className="eyebrow">11 · Tests techniques</p>
       <h1 id="q10f-title">Français, frappe, connexion</h1>
-      <p className="hint">Trois captures. Date du jour visible sur frappe et Speedtest. Score ESL : le bandeau « … out of 40 questions answered correctly ».</p>
+      <p className="hint">Trois captures. Date du jour visible sur frappe et Speedtest. ESL : le bandeau « … out of 40 questions answered correctly » — pas un chiffre tapé.</p>
       <div className="fields">
         <div className="test-card">
           <p className="test-title req">Test de français ESL (40 questions)</p>
-          <p className="test-copy">Va sur <a href="https://www.esl.fr/fr/test-de-langue-en-ligne/test-francais/commencer" target="_blank" rel="noopener noreferrer">esl.fr — test de français</a>, termine le test, puis capture <strong>le résultat tout en haut</strong>.</p>
-          <Field label="Bonnes réponses (sur 40)" required>
-            <input id="french_score" type="number" min="0" max="40" inputMode="numeric" required placeholder="Ex. 34" value={form.french_score} onChange={set(form, onForm, "french_score")} />
-          </Field>
+          <p className="test-copy">Va sur <a href="https://www.esl.fr/fr/test-de-langue-en-ligne/test-francais/commencer" target="_blank" rel="noopener noreferrer">esl.fr — test de français</a>, termine le test, puis capture <strong>le résultat tout en haut</strong>. On ne te demande pas le score : seulement la photo.</p>
           <Dropzone id="file-french" title="Capture du résultat ESL" meta="Clique ou glisse · obligatoire · max 10 Mo" accept="image/*" maxMb={10} files={files.french} onFiles={function (f, err) { if (err) onError(err); else onFiles("french", f); }} />
         </div>
         <div className="test-card">
@@ -554,7 +554,7 @@ export function Step12({ form, onForm, files, dial }) {
       <div className="fields">
         <ChoiceSet legend="Confirmes-tu que toutes les informations données sont exactes ?" name="confirm_exact" required value={form.confirm_exact} onChange={function (v) { onForm({ ...form, confirm_exact: v }); }} options={[{ value: "oui", label: "Oui, je confirme" }, { value: "non", label: "Non" }]} />
         <ChoiceSet legend="Confirmes-tu avoir compris que la ponctualité, la régularité et le sérieux sont obligatoires ?" name="confirm_discipline" required value={form.confirm_discipline} onChange={function (v) { onForm({ ...form, confirm_discipline: v }); }} options={[{ value: "oui", label: "Oui, j’ai compris" }, { value: "non", label: "Non" }]} />
-        <Field label="As-tu quelque chose à ajouter pour appuyer ta candidature ?" hint="(facultatif)">
+        <Field label="As-tu quelque chose à ajouter pour appuyer ta candidature ?" hint="Facultatif">
           <textarea rows="4" placeholder="Expérience, résultats, motivation, disponibilité, points forts…" value={form.extra_note} onChange={set(form, onForm, "extra_note")} />
         </Field>
       </div>

@@ -7,13 +7,15 @@ var MAX_W = PAGE_W - MARGIN * 2;
 
 function latin1(str) {
   return String(str == null ? "" : str)
+    .normalize("NFC")
     .replace(/œ/g, "oe").replace(/Œ/g, "OE")
     .replace(/æ/g, "ae").replace(/Æ/g, "AE")
+    .replace(/Ÿ/g, "Y")
     .replace(/[‘’‛]/g, "'").replace(/[“”„]/g, '"')
-    .replace(/[—–]/g, "-").replace(/…/g, "...")
-    .replace(/€/g, "EUR").replace(/•/g, "-")
+    .replace(/[—–−]/g, "-").replace(/…/g, "...")
+    .replace(/€/g, "EUR").replace(/•/g, "-").replace(/×/g, "x")
     .replace(/\u00a0/g, " ")
-    .replace(/[^\x09\x0a\x0d\x20-\xff]/g, "?");
+    .replace(/[^\x09\x0a\x0d\x20-\xff]/g, "");
 }
 
 function bytes(str) {
@@ -129,8 +131,8 @@ export async function downloadDossierPdf(form, files, dialCountry) {
     return objects.length;
   }
 
-  var fontId = addText("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
-  var fontBId = addText("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+  var fontId = addText("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+  var fontBId = addText("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
 
   var imageIds = [];
   jpegs.forEach(function (item) {
@@ -171,30 +173,30 @@ export async function downloadDossierPdf(form, files, dialCountry) {
   }
 
   flushPage();
-  paint(16, true, 0.18, 0.15, 0.1, MARGIN, y, "Mes Jobs en Ligne");
-  y -= 18;
-  paint(11, false, 0.45, 0.38, 0.22, MARGIN, y, "Dossier d'aptitude — assistant virtuel");
-  y -= 16;
-  paint(9, false, 0.45, 0.45, 0.45, MARGIN, y, new Date().toLocaleString("fr-FR"));
+  paint(18, true, 0.18, 0.15, 0.1, MARGIN, y, "Mes Jobs en Ligne");
   y -= 22;
+  paint(12, false, 0.45, 0.38, 0.22, MARGIN, y, "Dossier d'aptitude - assistant virtuel");
+  y -= 18;
+  paint(10, false, 0.45, 0.45, 0.45, MARGIN, y, new Date().toLocaleString("fr-FR"));
+  y -= 24;
   ops.push("0.83 0.705 0.416 RG 1.2 w " + MARGIN + " " + y + " m " + (PAGE_W - MARGIN) + " " + y + " l S");
   y -= 28;
 
   data.sections.forEach(function (section) {
     ensure(36);
-    paint(13, true, 0.18, 0.15, 0.1, MARGIN, y, section.title);
-    y -= 18;
+    paint(14, true, 0.18, 0.15, 0.1, MARGIN, y, section.title);
+    y -= 20;
     section.rows.forEach(function (row) {
-      var labelLines = wrap(row.label, 38);
-      var valueLines = wrap(row.value, 58);
+      var labelLines = wrap(row.label, 22);
+      var valueLines = wrap(row.value, 48);
       var n = Math.max(labelLines.length, valueLines.length);
-      ensure(n * 13 + 8);
+      ensure(n * 15 + 10);
       for (var li = 0; li < n; li++) {
-        if (labelLines[li]) paint(9, true, 0.35, 0.32, 0.28, MARGIN, y, labelLines[li]);
-        if (valueLines[li]) paint(10, false, 0.12, 0.11, 0.1, MARGIN + 168, y, valueLines[li]);
-        y -= 13;
+        if (labelLines[li]) paint(10, true, 0.35, 0.32, 0.28, MARGIN, y, labelLines[li]);
+        if (valueLines[li]) paint(11, false, 0.12, 0.11, 0.1, MARGIN + 150, y, valueLines[li]);
+        y -= 15;
       }
-      y -= 6;
+      y -= 8;
     });
     y -= 10;
   });

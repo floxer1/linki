@@ -128,10 +128,6 @@ export function validateStep(step, form, files, dialCountry, natCountry, resCoun
   }
 
   if (step === 11) {
-    var score = Number(form.french_score);
-    if (form.french_score === "" || isNaN(score) || score < 0 || score > 40) {
-      return { error: "Indique ton score ESL, entre 0 et 40.", focus: "french_score" };
-    }
     if (!files.french) return { error: "Dépose la capture du résultat ESL (le « … out of 40 » en haut de page).", focus: "file-french" };
     if (!files.typing) return { error: "Dépose la capture 10FastFingers (date du jour visible).", focus: "file-typing" };
     if (!files.speedtest) return { error: "Dépose la capture Speedtest (date du jour visible).", focus: "file-speedtest" };
@@ -146,5 +142,76 @@ export function validateStep(step, form, files, dialCountry, natCountry, resCoun
     return "";
   }
 
+  return "";
+}
+
+export function validateBeat(beat, form, files, dialCountry, natCountry, resCountry) {
+  if (!beat || beat.type !== "ask") return "";
+  if (beat.input === "docs") {
+    var picked = form.docs || [];
+    if (!picked.length) return "";
+    var photo = files[picked[0]];
+    if (!photo || (Array.isArray(photo) && !photo.length)) {
+      return { error: "Envoie une photo de ta pièce — recto et verso, en général.", focus: "doc-photo" };
+    }
+    return "";
+  }
+  if (beat.optional) return "";
+  var field = beat.field;
+  var fileKey = beat.file;
+
+  if (beat.input === "drop") {
+    var packed = files[fileKey];
+    if (!packed || (Array.isArray(packed) && !packed.length)) {
+      return { error: "Dépose le fichier pour continuer.", focus: beat.id };
+    }
+    return "";
+  }
+
+  if (beat.input === "phone") {
+    var phone = validatePhone(dialCountry, form.whatsapp);
+    if (!phone.ok) return { error: phone.msg, focus: "whatsapp" };
+    return "";
+  }
+
+  if (beat.input === "country") {
+    var iso = beat.countryKey === "nationality" ? form.nationalityIso : form.countryIso;
+    if (!iso) return { error: "Tape et choisis le pays dans la liste.", focus: beat.countryKey };
+    return "";
+  }
+
+  if (beat.input === "chips") return "";
+
+  if (field === "age") {
+    var age = Number(form.age);
+    if (!age || age < 1) return { error: "Indique ton âge.", focus: "age" };
+    if (age < 18) return { error: "age-gate" };
+    return "";
+  }
+
+  if (field === "screen_share" && form.screen_share === "non") {
+    return { error: "Le partage d’écran pendant les shifts est obligatoire.", focus: "screen_share" };
+  }
+  if (field === "computer" && form.computer === "none") {
+    return { error: "Ce poste nécessite un ordinateur (fixe ou portable).", focus: "computer" };
+  }
+  if (field === "confirm_exact" && form.confirm_exact === "non") {
+    return { error: "Les informations doivent être exactes pour envoyer le dossier.", focus: "confirm_exact" };
+  }
+  if (field === "confirm_discipline" && form.confirm_discipline === "non") {
+    return { error: "La ponctualité, la régularité et le sérieux sont obligatoires.", focus: "confirm_discipline" };
+  }
+
+  if (beat.input === "choice" || beat.input === "scale" || beat.input === "shifts") {
+    if (!filled(form[field])) return { error: "Choisis une option pour continuer." };
+    return "";
+  }
+
+  if (beat.input === "salary") {
+    if (!filled(form.salary)) return { error: "Indique un montant.", focus: "salary" };
+    return "";
+  }
+
+  if (!filled(form[field])) return { error: "Réponds pour continuer.", focus: field };
   return "";
 }

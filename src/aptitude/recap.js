@@ -57,7 +57,7 @@ export function recapRows(form, files, dialCountry) {
     ["Wi-Fi", form.wifi.trim()],
     ["Speedtest", files.speedtest ? files.speedtest.name : "Manquant"],
     ["Frappe", files.typing ? files.typing.name : "Manquant"],
-    ["Test français ESL", (form.french_score || "—") + "/40" + (files.french ? " · " + files.french.name : " · capture manquante")],
+    ["Test français ESL", files.french ? files.french.name : "Capture manquante"],
     ["Documents", docs.length ? fileBits.join(" · ") : "Aucun sélectionné"]
   ];
 
@@ -131,7 +131,7 @@ export function buildWhatsAppUrl(form, files, dialCountry) {
     "Wi-Fi : " + encodeURIComponent(form.wifi.trim()) + "%0A" +
     "Speedtest : " + encodeURIComponent(files.speedtest ? files.speedtest.name : "manquant") + "%0A" +
     "Frappe : " + encodeURIComponent(files.typing ? files.typing.name : "manquant") + "%0A" +
-    "Français ESL : " + encodeURIComponent((form.french_score || "?") + "/40" + (files.french ? " · " + files.french.name : " · capture manquante")) + "%0A" +
+    "Français ESL : " + encodeURIComponent(files.french ? files.french.name : "capture manquante") + "%0A" +
     "Documents :%0A" + (fileLines.length ? fileLines.map(encodeURIComponent).join("%0A") : encodeURIComponent("- aucun")) +
     (form.extra_note.trim() ? "%0A%0AAjout : " + encodeURIComponent(clip(form.extra_note, 280)) : "") +
     "%0A%0AConfirmations : infos exactes · ponctualité/régularité/sérieux" +

@@ -7,7 +7,7 @@ export function Field({ label, required, hint, children }) {
     <label className="field">
       <span>
         {label}
-        {hint ? <em> {hint}</em> : null}
+        {hint ? <em className="opt">{hint}</em> : null}
       </span>
       {children}
     </label>
@@ -70,7 +70,7 @@ function isImageFile(file) {
   return /\.(png|jpe?g|gif|webp|bmp|heic|heif|avif)$/i.test(file.name);
 }
 
-export function Dropzone({ title, meta, accept, maxMb, multiple, files, onFiles, id }) {
+export function Dropzone({ title, meta, accept, maxMb, multiple, files, onFiles, id, optional }) {
   var reactId = useId();
   var inputId = id || reactId;
   var [drag, setDrag] = useState(false);
@@ -119,6 +119,9 @@ export function Dropzone({ title, meta, accept, maxMb, multiple, files, onFiles,
     }
   }
 
+  var galleryId = inputId + "-galerie";
+  var cameraId = inputId + "-photo";
+
   return (
     <div
       className={"dropzone" + (drag ? " is-drag" : "") + (names.length ? " has-files" : "")}
@@ -130,17 +133,28 @@ export function Dropzone({ title, meta, accept, maxMb, multiple, files, onFiles,
         take(e.dataTransfer.files);
       }}
     >
-      <label className="drop-hit" htmlFor={inputId}>
-        <input
-          id={inputId}
-          type="file"
-          accept={accept}
-          multiple={multiple}
-          onChange={function (e) { take(e.target.files); e.target.value = ""; }}
-        />
-        <span className="drop-title">{title}</span>
-        <span className="drop-meta">{names.length ? "Clique pour changer" : meta}</span>
-      </label>
+      <input
+        id={galleryId}
+        className="drop-file"
+        type="file"
+        accept={accept || "image/*"}
+        multiple={multiple}
+        onChange={function (e) { take(e.target.files); e.target.value = ""; }}
+      />
+      <input
+        id={cameraId}
+        className="drop-file"
+        type="file"
+        accept="image/*"
+        capture="environment"
+        multiple={multiple}
+        onChange={function (e) { take(e.target.files); e.target.value = ""; }}
+      />
+      <p className="drop-title">
+        {names.length ? "Ta capture est là." : (title || "Une photo nette suffit.")}
+        {optional ? <em className="opt">Facultatif</em> : null}
+      </p>
+      <p className="drop-meta">{names.length ? "Tu peux en choisir une autre." : (meta || "Galerie ou appareil photo.")}</p>
       {previews.length ? (
         <ul className={"drop-previews" + (previews.length > 1 ? " is-many" : "")}>
           {previews.map(function (preview, index) {
@@ -165,6 +179,10 @@ export function Dropzone({ title, meta, accept, maxMb, multiple, files, onFiles,
           })}
         </ul>
       ) : null}
+      <div className="drop-actions">
+        <label className="drop-cta" htmlFor={galleryId}>Ouvrir la galerie</label>
+        <label className="drop-cta is-ghost" htmlFor={cameraId}>Prendre une photo</label>
+      </div>
     </div>
   );
 }
