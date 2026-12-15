@@ -1,6 +1,8 @@
 # OS
 Thumbs.db
 .DS_Store
+node_modules/
+dist/
 
 # Éditeurs / caches
 .cursor/browser-logs/
