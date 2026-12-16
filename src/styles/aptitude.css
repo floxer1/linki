@@ -617,6 +617,16 @@ body.is-aptitude .dropzone.has-files{
   border-style:solid;
   border-color:rgba(212,180,106,.35);
 }
+body.is-aptitude .dropzone.has-files .drop-cta{
+  background:transparent;color:var(--gold-soft);
+  box-shadow:inset 0 0 0 1.5px rgba(212,180,106,.55);
+  min-height:40px;font-size:14px;font-weight:600;
+}
+body.is-aptitude .dropzone.has-files + .chat-choice.is-yes,
+body.is-aptitude .doc-picked + .chat-choice.is-yes{
+  background:#d4b46a;color:#171208;border-color:#d4b46a;
+  font-size:16px;font-weight:700;text-align:center;
+}
 body.is-aptitude .drop-hit{
   display:flex;flex-direction:column;align-items:flex-start;gap:4px;
   cursor:pointer;
@@ -650,7 +660,7 @@ body.is-aptitude .drop-preview{
   position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;
 }
 body.is-aptitude .drop-preview img{
-  display:block;width:auto;height:auto;max-width:100%;max-height:min(70dvh,520px);
+  display:block;width:auto;height:auto;max-width:100%;max-height:min(26dvh,200px);
   object-fit:contain;margin:0 auto;
   background:#111;border-radius:10px;
   outline:1px solid oklch(1 0 0 / .1);outline-offset:-1px;
@@ -1672,8 +1682,8 @@ body.is-aptitude .chat-dots i:nth-child(3){animation-delay:.3s}
   to{transform:none}
 }
 body.is-aptitude .chat-dock{
-  flex-shrink:0;overflow:visible;
-  min-height:72px;
+  flex-shrink:0;overflow-x:hidden;overflow-y:auto;
+  min-height:72px;max-height:min(68dvh,560px);
   padding:8px 8px max(12px,env(safe-area-inset-bottom));
   background:var(--bg);
   box-shadow:0 -1px 0 rgba(243,238,228,.06);

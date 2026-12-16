@@ -650,7 +650,7 @@ export function AptitudeChat(props) {
             }}
           />
           {hasFile ? (
-            <button type="button" className="chat-choice is-yes" onClick={function () { sendText(); }}>Envoyer la capture</button>
+            <button type="button" className="chat-choice is-yes" onClick={function () { sendText(); }}>Continuer</button>
           ) : beat.optional ? (
             <button type="button" className="chat-choice" onClick={skip}>Passer</button>
           ) : null}
