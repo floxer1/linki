@@ -383,18 +383,35 @@ function burst(x, y) {
   setTimeout(function () { root.remove(); }, 720);
 }
 
-function StartDock({ onStart }) {
+function StartDock({ ready, onStart }) {
   useEffect(function () {
     document.body.classList.add("is-start");
     return function () { document.body.classList.remove("is-start"); };
   }, []);
+
+  function goRead() {
+    var el = document.getElementById("land-ready");
+    if (!el) return;
+    el.classList.remove("is-aim");
+    void el.offsetWidth;
+    el.classList.add("is-aim");
+    el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" });
+    var input = el.querySelector("#ready-oui");
+    if (input) input.focus({ preventScroll: true });
+    setTimeout(function () { el.classList.remove("is-aim"); }, 1400);
+  }
+
   return createPortal(
     <div className="land-start-dock">
-      <div className="land-start-pulse">
+      <div className={"land-start-pulse" + (ready === "oui" ? " is-go" : "")}>
         <button
           type="button"
           className="land-start"
           onClick={function (e) {
+            if (ready !== "oui") {
+              goRead();
+              return;
+            }
             var r = e.currentTarget.getBoundingClientRect();
             burst(r.left + r.width / 2, r.top + r.height / 2);
             if (reduced()) onStart();
@@ -574,7 +591,7 @@ export function Step1({ form, onForm, onStart, error }) {
           <h1 id="q1-title">Assistant virtuel francophone</h1>
           <p className="land-sub">100 % en ligne, depuis l’Afrique. Payé le 1er et le 16. Passe le test pour être retenu(e).</p>
         </div>
-        <p className="land-hint"><span aria-hidden="true" />Lis le cadre. Le test commence en bas.</p>
+        <p className="land-hint"><span aria-hidden="true" />Lis le cadre. Le bouton t’emmène à la confirmation.</p>
       </article>
 
       <Reveal>
@@ -740,7 +757,7 @@ export function Step1({ form, onForm, onStart, error }) {
         <Reveal as="h2" className="land-faq-title">Questions fréquentes</Reveal>
         <FaqList />
         <p className="brief-foot">Réponds avec précision et honnêteté. Toute candidature incomplète, bâclée, ou avec des captures non conformes, pourra être refusée.</p>
-        <div className="fields">
+        <div className="fields" id="land-ready">
           <ChoiceSet
             legend="Tu as tout lu le cadre, veux-tu commencer ton test d’aptitude ?"
             name="ready"
@@ -756,7 +773,7 @@ export function Step1({ form, onForm, onStart, error }) {
         </div>
         {error ? <p className="form-error" role="alert">{error}</p> : null}
       </div>
-      {form.ready === "oui" ? <StartDock onStart={onStart} /> : null}
+      <StartDock ready={form.ready} onStart={onStart} />
       {form.ready === "non" ? (
         <ByeBye onNow={function () { onForm({ ...form, ready: "oui" }); }} />
       ) : null}

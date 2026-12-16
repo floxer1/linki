@@ -866,6 +866,10 @@ body.is-aptitude .land-hero-copy{
   position:absolute;left:20px;right:20px;bottom:84px;z-index:2;
   animation:land-rise 700ms cubic-bezier(.23,1,.32,1) both;
 }
+body.is-aptitude.is-start .land-hero-copy{
+  bottom:calc(108px + env(safe-area-inset-bottom));
+}
+body.is-aptitude.is-start .land-hint{display:none}
 @keyframes land-rise{
   from{opacity:0;transform:translateY(16px)}
   to{opacity:1;transform:none}
@@ -1398,6 +1402,16 @@ body.is-aptitude .land-faq-a{
 body.is-aptitude .land-body{padding:8px 20px max(28px,env(safe-area-inset-bottom))}
 body.is-aptitude.is-start .land-body{
   padding-bottom:calc(120px + env(safe-area-inset-bottom));
+}
+body.is-aptitude #land-ready{
+  scroll-margin-top:88px;
+  scroll-margin-bottom:calc(128px + env(safe-area-inset-bottom));
+  border-radius:18px;
+  padding:4px;
+  transition:box-shadow 280ms cubic-bezier(.22,1,.36,1);
+}
+body.is-aptitude #land-ready.is-aim{
+  box-shadow:0 0 0 2px rgba(245,196,58,.7),0 0 0 10px rgba(245,196,58,.12);
 }
 body.is-aptitude .land-start-dock{
   position:fixed;left:50%;bottom:0;z-index:36;
