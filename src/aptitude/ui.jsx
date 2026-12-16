@@ -180,8 +180,17 @@ export function Dropzone({ title, meta, accept, maxMb, multiple, files, onFiles,
         </ul>
       ) : null}
       <div className="drop-actions">
-        <label className="drop-cta" htmlFor={galleryId}>Ouvrir la galerie</label>
-        <label className="drop-cta is-ghost" htmlFor={cameraId}>Prendre une photo</label>
+        {names.length ? (
+          <>
+            <label className="drop-cta is-ghost" htmlFor={galleryId}>Changer la photo</label>
+            <label className="drop-cta is-ghost" htmlFor={cameraId}>Reprendre</label>
+          </>
+        ) : (
+          <>
+            <label className="drop-cta" htmlFor={galleryId}>Ouvrir la galerie</label>
+            <label className="drop-cta is-ghost" htmlFor={cameraId}>Prendre une photo</label>
+          </>
+        )}
       </div>
     </div>
   );
