@@ -272,35 +272,58 @@ export function DialPicker({ country, onPick }) {
   var box = useRef(null);
   var items = useMemo(function () { return filterCountries(COUNTRIES, q).slice(0, 40); }, [q]);
 
+  function close() {
+    setOpen(false);
+    setQ("");
+  }
+
+  function pick(c) {
+    onPick(c);
+    close();
+  }
+
   useEffect(function () {
+    if (!open) return;
     function onDoc(e) {
-      if (box.current && !box.current.contains(e.target)) setOpen(false);
+      if (box.current && !box.current.contains(e.target)) close();
     }
-    document.addEventListener("mousedown", onDoc);
-    return function () { document.removeEventListener("mousedown", onDoc); };
-  }, []);
+    function onKey(e) {
+      if (e.key === "Escape") close();
+    }
+    document.addEventListener("pointerdown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return function () {
+      document.removeEventListener("pointerdown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
-    <div className="combo-field" ref={box} style={{ margin: 0 }}>
+    <div className={"combo-field" + (open ? " is-open" : "")} ref={box} style={{ margin: 0 }}>
       <button
         type="button"
         className="dial-btn"
         aria-expanded={open}
-        onClick={function () { setOpen(!open); }}
+        aria-haspopup="listbox"
+        aria-label={"Indicatif +" + country.dial}
+        onClick={function () { setOpen(!open); setQ(""); }}
       >
         <img className="flag" src={flagUrl(country.iso)} width="22" height="16" alt="" />
         <span>+{country.dial}</span>
         <span className="chevron" aria-hidden="true" />
       </button>
       {open ? (
-        <div className="combo-pop">
+        <div className="combo-pop is-up" role="listbox" aria-label="Indicatif téléphonique">
           <input
             type="search"
             className="combo-search"
             placeholder="Pays ou indicatif…"
             aria-label="Rechercher un pays"
             value={q}
-            autoFocus
+            inputMode="search"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
             onChange={function (e) { setQ(e.target.value); }}
           />
           {items.length ? items.map(function (c) {
@@ -308,12 +331,12 @@ export function DialPicker({ country, onPick }) {
               <button
                 type="button"
                 key={c.iso}
-                className="combo-item"
-                onMouseDown={function (e) {
+                role="option"
+                aria-selected={c.iso === country.iso}
+                className={"combo-item" + (c.iso === country.iso ? " is-active" : "")}
+                onPointerDown={function (e) {
                   e.preventDefault();
-                  onPick(c);
-                  setOpen(false);
-                  setQ("");
+                  pick(c);
                 }}
               >
                 <img className="flag" src={flagUrl(c.iso)} width="22" height="16" alt="" />

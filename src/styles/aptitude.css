@@ -454,6 +454,13 @@ body.is-aptitude .fields-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 body.is-aptitude .phone-row{display:grid;grid-template-columns:auto 1fr;gap:8px;position:relative;z-index:12}
 body.is-aptitude .phone-row > .combo-field{position:static;z-index:auto;margin:0}
 body.is-aptitude .phone-row .combo-pop{left:0;right:0;width:100%;min-width:0}
+body.is-aptitude .chat-dock:has(.combo-field.is-open){z-index:8}
+body.is-aptitude .chat-dock .phone-row .combo-pop.is-up,
+body.is-aptitude .wa-field .combo-pop.is-up{
+  top:auto;
+  bottom:calc(100% + 8px);
+  max-height:min(360px, calc(var(--vv-h, 100dvh) - 148px));
+}
 body.is-aptitude .dial-btn{
   appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);
   color:var(--ink);font:inherit;font-weight:620;font-size:14px;
@@ -506,6 +513,7 @@ body.is-aptitude .combo-search:focus{border-color:rgba(212,180,106,.55)}
 body.is-aptitude .combo-pop{
   position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:50;
   max-height:280px;overflow:auto;
+  overscroll-behavior:contain;
   padding:6px;border-radius:14px;
   border:1px solid var(--line);
   background:#14110e;
@@ -1692,11 +1700,15 @@ body.is-aptitude .chat-dots i:nth-child(3){animation-delay:.3s}
   to{transform:none}
 }
 body.is-aptitude .chat-dock{
-  flex-shrink:0;overflow-x:hidden;overflow-y:auto;
-  min-height:72px;max-height:min(68dvh,560px);
+  flex-shrink:0;overflow:visible;
+  min-height:72px;
   padding:8px 8px max(12px,env(safe-area-inset-bottom));
   background:var(--bg);
   box-shadow:0 -1px 0 rgba(243,238,228,.06);
+}
+body.is-aptitude .chat-dock:has(.dropzone){
+  overflow-x:hidden;overflow-y:auto;
+  max-height:min(68dvh,560px);
 }
 body.is-aptitude .chat-dock:empty{
   box-shadow:none;
